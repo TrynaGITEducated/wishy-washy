@@ -3,26 +3,25 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="theme-color" content="#0ea5c4" />
+<meta name="theme-color" content="#f2b632" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta property="og:title" content="Happy Birthday 🌺" />
-<meta property="og:description" content="Someone sent you a little sunshine..." />
+<meta property="og:title" content="Merry Christmas 🎄" />
+<meta property="og:description" content="Someone sent you a little Christmas cheer..." />
 <meta property="og:type" content="website" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏝️</text></svg>">
-<title>A message from the sea 🌊</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌻</text></svg>">
+<title>A Christmas message 🎄</title>
 <style>
   :root {
-    --bg: #062b38;
-    --red: #ff6f59;        /* coral accent */
-    --red-soft: #ff9478;   /* soft coral */
-    --gold: #ffd97d;       /* sand gold */
-    --gold-soft: #ffe9ab;  /* pale sand */
-    --cream: #fff8ec;      /* warm cream text */
-    --ocean: #0ea5c4;      /* bright lagoon */
-    --lagoon: #3fd0c9;     /* seafoam accent */
-    --deep: #073b4c;       /* deep sea navy */
-    --palm: #2a9d67;       /* palm leaf green */
+    --bg: #0b3d2e;
+    --red: #d62828;
+    --red-soft: #ff6b6b;
+    --gold: #ffd166;
+    --gold-soft: #ffe9ab;
+    --cream: #fff8ec;
+    --green: #1b7a4a;
+    --green-deep: #0b3d2e;
+    --snow: #e8f4ff;
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
@@ -31,7 +30,6 @@
 
   html, body {
     height: 100%;
-    background: linear-gradient(180deg, #ffe3a1 0%, #ffb98a 16%, #2ea8c9 44%, #0e6f8e 70%, #073b4c 100%);
     color: var(--cream);
     font-family: 'Georgia', 'Times New Roman', serif;
     overflow: hidden;
@@ -39,26 +37,102 @@
     -webkit-text-size-adjust: 100%;
     overscroll-behavior: none;
     touch-action: manipulation;
+    /* Sunflower field background */
+    background:
+      /* warm sky */
+      linear-gradient(180deg,
+        #fff6d0 0%,
+        #ffe49a 14%,
+        #ffd166 26%,
+        #f7b733 36%,
+        #e79a1e 42%,
+        #7fae3a 50%,
+        #2e7d32 70%,
+        #1b5e20 100%);
+    background-attachment: fixed;
   }
 
-  /* ================= SPARKLE FIELD (sun glints) ================= */
-  .stars, .stars2, .stars3 {
+  /* ================= SUNFLOWER FIELD BACKDROP ================= */
+  .field-backdrop {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 0;
+    overflow: hidden;
+  }
+  .field-backdrop svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 78vh;
+    display: block;
+  }
+  /* gentle sway for the whole foreground row */
+  .field-backdrop .row-sway {
+    transform-origin: 50% 100%;
+    animation: rowSway 7s ease-in-out infinite;
+  }
+  .field-backdrop .row-sway-2 {
+    transform-origin: 50% 100%;
+    animation: rowSway 7s ease-in-out infinite;
+    animation-delay: -2.2s;
+  }
+  .field-backdrop .row-sway-3 {
+    transform-origin: 50% 100%;
+    animation: rowSway 7s ease-in-out infinite;
+    animation-delay: -4.4s;
+  }
+  @keyframes rowSway {
+    0%, 100% { transform: rotate(-0.6deg); }
+    50%      { transform: rotate(0.6deg); }
+  }
+
+  /* ================= ORNAMENT FIELD ================= */
+  .stars, .stars2, .stars3 {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
   }
 
   .star {
     position: absolute;
-    background: #fff;
     border-radius: 50%;
-    opacity: 0.7;
+    opacity: 0.9;
     animation: twinkle 3s infinite ease-in-out;
+    box-shadow:
+      inset -2px -3px 6px rgba(0,0,0,0.35),
+      inset 2px 3px 6px rgba(255,255,255,0.45),
+      0 2px 6px rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.25);
   }
+  .star::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    background: linear-gradient(180deg, #c9a227, #8a6d1a);
+    border-radius: 2px;
+    transform: translateX(-50%);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+  .star::after {
+    content: '';
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    width: 1px;
+    height: 16px;
+    background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,0.7));
+    transform: translateX(-50%);
+  }
+
   @keyframes twinkle {
-    0%, 100% { opacity: 0.15; transform: scale(0.8); }
-    50%      { opacity: 1;    transform: scale(1.15); }
+    0%, 100% { opacity: 0.55; transform: scale(0.9) rotate(-3deg); }
+    50%      { opacity: 1;    transform: scale(1.1) rotate(3deg); }
   }
 
   .stars3 { animation: drift 120s linear infinite; }
@@ -67,15 +141,14 @@
     to   { transform: translate3d(-40px, -30px, 0); }
   }
 
-  /* ---- Drifting clouds ---- */
   .cloud {
     position: absolute;
-    background: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.65);
     border-radius: 50%;
     filter: blur(1px);
-    opacity: 0.8;
+    opacity: 0.7;
     pointer-events: none;
-    z-index: 0;
+    z-index: 1;
     animation: cloudDrift linear infinite;
   }
   .cloud::before, .cloud::after {
@@ -87,10 +160,10 @@
   .cloud.c1 { top: 8%;  left: -20%; width: 120px; height: 34px; animation-duration: 70s; }
   .cloud.c1::before { width: 60px; height: 46px; top: -22px; left: 14px; }
   .cloud.c1::after  { width: 46px; height: 36px; top: -14px; left: 62px; }
-  .cloud.c2 { top: 16%; left: -30%; width: 90px;  height: 26px; animation-duration: 95s; animation-delay: -20s; opacity: .6; }
+  .cloud.c2 { top: 16%; left: -30%; width: 90px;  height: 26px; animation-duration: 95s; animation-delay: -20s; opacity: .5; }
   .cloud.c2::before { width: 44px; height: 34px; top: -16px; left: 12px; }
   .cloud.c2::after  { width: 34px; height: 26px; top: -10px; left: 46px; }
-  .cloud.c3 { top: 5%;  left: -25%; width: 70px;  height: 20px; animation-duration: 60s; animation-delay: -40s; opacity: .55; }
+  .cloud.c3 { top: 5%;  left: -25%; width: 70px;  height: 20px; animation-duration: 60s; animation-delay: -40s; opacity: .45; }
   .cloud.c3::before { width: 34px; height: 26px; top: -12px; left: 10px; }
   .cloud.c3::after  { width: 26px; height: 20px; top: -8px;  left: 36px; }
 
@@ -99,18 +172,17 @@
     to   { transform: translateX(140vw); }
   }
 
-  /* ---- Sun glints (repurposed shooting stars) ---- */
   .shooting {
     position: absolute;
     width: 170px;
     height: 2px;
-    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.9) 48%, #fff 72%, rgba(255,217,125,1) 100%);
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,209,102,.9) 48%, #ffd166 72%, rgba(255,107,107,1) 100%);
     border-radius: 50%;
     opacity: 0;
     transform: rotate(35deg);
-    filter: drop-shadow(0 0 5px rgba(255,217,125,.9)) drop-shadow(0 0 12px rgba(255,111,89,.5));
+    filter: drop-shadow(0 0 5px rgba(255,209,102,.9)) drop-shadow(0 0 12px rgba(214,40,40,.5));
     pointer-events: none;
-    z-index: 0;
+    z-index: 1;
     will-change: transform, opacity;
   }
 
@@ -124,7 +196,7 @@
     border-radius: 50%;
     background: #fff;
     transform: translateY(-50%);
-    box-shadow: 0 0 8px #fff, 0 0 18px rgba(255,217,125,.9);
+    box-shadow: 0 0 8px #fff, 0 0 18px rgba(255,209,102,.9);
   }
 
   .shooting.s2 { width: 110px; height: 1.5px; }
@@ -153,10 +225,9 @@
     .shooting.s6 { width: 145px; }
   }
 
-  /* ================= SCENE ================= */
   .scene {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -175,7 +246,8 @@
     font-size: 12px;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: rgba(7, 59, 76, 0.6);
+    color: rgba(255, 248, 236, 0.9);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
     animation: pulse 2s infinite ease-in-out;
     white-space: nowrap;
     z-index: 3;
@@ -185,7 +257,6 @@
     50%      { opacity: 0.9; }
   }
 
-  /* ================= CARD ================= */
   .book {
     position: relative;
     width: min(90vw, 360px);
@@ -195,24 +266,6 @@
     transition: transform 0.9s cubic-bezier(0.4, 0.0, 0.2, 1);
   }
 
-  /*
-    When the book opens, the cover rotates ~165deg around its left edge
-    (the hinge) and ends up as a mirror-image "page" extending to the
-    LEFT of the hinge, while .page-left stays in place, extending to
-    the RIGHT of the hinge. Together they form a roughly symmetric
-    two-page spread centered on the hinge point.
-
-    translateX(50%) with transform-origin: left center always moves
-    that hinge to the exact horizontal center of the book's flex
-    container, regardless of viewport width — so the spread is
-    centered no matter the screen size.
-
-    The spread itself is close to 2x the card's own width though, so
-    on narrow (mobile) screens, where the card is already ~90vw wide,
-    the full spread doesn't fit even when centered. The media queries
-    below scale the opened book down on small screens so both halves
-    stay fully on-screen.
-  */
   .book.open {
     transform: translateX(50%);
     transform-origin: left center;
@@ -242,9 +295,9 @@
     border-radius: 6px 10px 10px 6px;
     overflow: hidden;
     background:
-      radial-gradient(circle at 30% 88%, rgba(255, 217, 125, 0.20), transparent 55%),
-      linear-gradient(200deg, #0f6e88 0%, #073b4c 100%);
-    border: 1px solid rgba(255, 217, 125, 0.35);
+      radial-gradient(circle at 30% 88%, rgba(255, 209, 102, 0.18), transparent 55%),
+      linear-gradient(200deg, #145c42 0%, #062018 100%);
+    border: 1px solid rgba(255, 209, 102, 0.35);
     border-right: none;
     box-shadow:
       inset -20px 0 40px rgba(0,0,0,0.5),
@@ -272,22 +325,21 @@
     overflow: hidden;
   }
 
-  /* ---- FRONT COVER ---- */
   .front {
     background:
-      radial-gradient(circle at 72% 18%, rgba(255, 217, 125, 0.55), transparent 45%),
-      linear-gradient(165deg, #ffcf8a 0%, #ff9d6c 22%, #23a7c2 55%, #0a4a5e 100%);
-    border: 1px solid rgba(255, 217, 125, 0.55);
+      radial-gradient(circle at 72% 18%, rgba(255, 209, 102, 0.45), transparent 45%),
+      linear-gradient(165deg, #1b7a4a 0%, #0e5a3a 28%, #0b3d2e 60%, #062018 100%);
+    border: 1px solid rgba(255, 209, 102, 0.55);
     box-shadow:
       0 20px 60px rgba(0,0,0,0.5),
-      inset 0 0 60px rgba(255,157,77,0.14),
-      inset 0 0 0 1px rgba(255,217,125,0.18);
+      inset 0 0 60px rgba(255, 209, 102, 0.10),
+      inset 0 0 0 1px rgba(255, 209, 102, 0.18);
   }
   .front::before {
     content: '';
     position: absolute;
     inset: 12px;
-    border: 1px solid rgba(255, 217, 125, 0.5);
+    border: 1px solid rgba(255, 209, 102, 0.5);
     border-radius: 6px;
     pointer-events: none;
   }
@@ -306,21 +358,31 @@
     opacity: 0.9;
   }
 
-  /* ---- Sun & island ---- */
+  /* ---- Sunflower field hero on the cover ---- */
   .sun-hero {
     width: 148px;
     height: 148px;
     margin-bottom: 14px;
     overflow: visible;
     animation: sunFloat 5.5s ease-in-out infinite;
-    filter: drop-shadow(0 8px 12px rgba(255,111,89,.3)) drop-shadow(0 0 18px rgba(255,217,125,.25));
+    filter: drop-shadow(0 8px 12px rgba(214, 40, 40, .3)) drop-shadow(0 0 18px rgba(255, 209, 102, .25));
     transform-origin: 50% 50%;
     transition: transform .25s ease-out, filter .4s ease;
   }
 
-  .sun-hero .ray-spin {
-    transform-origin: 80px 76px;
-    animation: raySpin 10s linear infinite;
+  .sun-hero .field-sway {
+    transform-origin: 80px 130px;
+    animation: fieldSway 6s ease-in-out infinite;
+  }
+  .sun-hero .field-sway-2 {
+    transform-origin: 80px 130px;
+    animation: fieldSway 6s ease-in-out infinite;
+    animation-delay: -1.5s;
+  }
+  .sun-hero .field-sway-3 {
+    transform-origin: 80px 130px;
+    animation: fieldSway 6s ease-in-out infinite;
+    animation-delay: -3s;
   }
 
   .sun-hero .bird-orbit {
@@ -333,9 +395,9 @@
     50%      { transform: translateY(-6px) rotate(2deg) scale(1.03); }
   }
 
-  @keyframes raySpin {
-    from { transform: rotate(0deg); }
-    to   { transform: rotate(360deg); }
+  @keyframes fieldSway {
+    0%, 100% { transform: rotate(-3deg); }
+    50%      { transform: rotate(3deg); }
   }
 
   @keyframes birdOrbit {
@@ -348,21 +410,21 @@
   }
 
   .book.open .sun-hero {
-    filter: drop-shadow(0 10px 16px rgba(255,111,89,.4)) drop-shadow(0 0 28px rgba(255,217,125,.3));
+    filter: drop-shadow(0 10px 16px rgba(214, 40, 40, .4)) drop-shadow(0 0 28px rgba(255, 209, 102, .3));
   }
 
   .front h1 {
     font-size: 20px;
     font-weight: 400;
     letter-spacing: 0.06em;
-    color: var(--deep);
+    color: var(--cream);
     text-align: center;
     line-height: 1.45;
     margin-top: 4px;
-    text-shadow: 0 1px 0 rgba(255,255,255,.25);
+    text-shadow: 0 1px 0 rgba(0,0,0,.3);
   }
   .front h1 .accent {
-    color: var(--red);
+    color: var(--gold);
     font-style: italic;
   }
   .front .sub {
@@ -371,7 +433,7 @@
     font-size: 10px;
     letter-spacing: 0.35em;
     text-transform: uppercase;
-    color: rgba(7, 59, 76, 0.7);
+    color: rgba(255, 248, 236, 0.65);
   }
 
   .seal {
@@ -381,11 +443,11 @@
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #ffab8a, #d94f36 70%);
+    background: radial-gradient(circle at 35% 30%, #ff8a8a, #b31b1b 70%);
     box-shadow:
       inset 0 -3px 6px rgba(0,0,0,0.4),
       inset 0 3px 6px rgba(255,255,255,0.2),
-      0 6px 16px rgba(255,111,89,0.45);
+      0 6px 16px rgba(214, 40, 40, 0.45);
     display: grid;
     place-items: center;
     font-family: 'Georgia', serif;
@@ -395,12 +457,36 @@
     text-shadow: 0 1px 1px rgba(0,0,0,0.3);
   }
 
-  /* ---- INSIDE RIGHT ---- */
+  .sunflowers {
+    position: absolute;
+    bottom: 16px;
+    left: 14px;
+    display: flex;
+    gap: 6px;
+    align-items: flex-end;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .sunflower {
+    position: relative;
+    width: 36px;
+    height: 48px;
+    animation: sunflowerSway 4.5s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+  .sunflower:nth-child(2) { width: 28px; height: 38px; animation-delay: -1.2s; }
+  .sunflower:nth-child(3) { width: 22px; height: 30px; animation-delay: -2.1s; }
+  .sunflower svg { width: 100%; height: 100%; overflow: visible; }
+  @keyframes sunflowerSway {
+    0%, 100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(4deg); }
+  }
+
   .inside-right {
     background:
-      radial-gradient(circle at 70% 25%, rgba(255, 148, 120, 0.18), transparent 55%),
-      linear-gradient(200deg, #0d5b74 0%, #062c3a 100%);
-    border: 1px solid rgba(255, 217, 125, 0.35);
+      radial-gradient(circle at 70% 25%, rgba(255, 107, 107, 0.18), transparent 55%),
+      linear-gradient(200deg, #0e4d38 0%, #062018 100%);
+    border: 1px solid rgba(255, 209, 102, 0.35);
     transform: rotateY(180deg);
     border-radius: 6px 10px 10px 6px;
     box-shadow: inset 20px 0 40px rgba(0,0,0,0.5);
@@ -437,10 +523,30 @@
   .book.open .inside p:nth-of-type(2) { transition-delay: 1.15s; opacity: 1; transform: translateY(0); }
   .book.open .inside p:nth-of-type(3) { transition-delay: 1.4s;  opacity: 1; transform: translateY(0); }
   .book.open .inside p:nth-of-type(4) { transition-delay: 1.65s; opacity: 1; transform: translateY(0); }
-  .book.open .inside p:nth-of-type(5) { transition-delay: 1.9s;  opacity: 1; transform: translateY(0); }
   .book.open .inside .signature       { opacity: 1; }
 
-  /* ---- Left page ---- */
+  .french-line {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: rgba(255, 209, 102, 0.08);
+    border: 1px dashed rgba(255, 209, 102, 0.35);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--gold-soft);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    cursor: pointer;
+  }
+  .book.open .inside .french-line {
+    transition-delay: 2.15s;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .french-line:hover { background: rgba(255, 209, 102, 0.16); }
+  .french-line .speaker { font-style: normal; margin-right: 4px; }
+
   .page-left .big-text {
     font-size: 22px;
     color: var(--cream);
@@ -452,7 +558,6 @@
     font-style: italic;
   }
 
-  /* ---- Sea reveal (self-drawing) ---- */
   .sea {
     margin-top: 10px;
     width: 100%;
@@ -484,7 +589,7 @@
     fill: var(--cream);
     text-anchor: middle;
     paint-order: stroke;
-    stroke: rgba(7,59,76,.35);
+    stroke: rgba(6,32,24,.35);
     stroke-width: 3;
     opacity: 0;
     transform-box: fill-box;
@@ -512,40 +617,6 @@
     transform: scale(1);
   }
 
-  /* ---- Beach stamp ---- */
-  .cosmic-stamp {
-    margin-top: 14px;
-    padding: 10px 14px;
-    border: 1px solid rgba(255,217,125,.3);
-    border-radius: 5px;
-    background: linear-gradient(135deg, rgba(255,111,89,.08), rgba(255,217,125,.05));
-    box-shadow: inset 0 0 20px rgba(255,111,89,.05);
-    font-family: -apple-system, system-ui, sans-serif;
-    letter-spacing: .12em;
-    text-align: center;
-  }
-
-  .cosmic-stamp span {
-    display: block;
-    color: var(--gold-soft);
-    font-size: 15px;
-    margin-bottom: 4px;
-  }
-
-  .cosmic-stamp strong {
-    display: block;
-    color: rgba(255,248,236,.9);
-    font-size: 8px;
-    font-weight: 600;
-  }
-
-  .cosmic-stamp small {
-    display: block;
-    margin-top: 5px;
-    color: rgba(255,111,89,.95);
-    font-size: 7px;
-  }
-
   .page-left > * {
     opacity: 0;
     transform: translateY(8px);
@@ -553,9 +624,7 @@
   }
   .book.open .page-left > *:nth-child(1) { transition-delay: 0.6s;  opacity: 1; transform: translateY(0); }
   .book.open .page-left > *:nth-child(2) { transition-delay: 0.85s; opacity: 1; transform: translateY(0); }
-  .book.open .page-left > *:nth-child(3) { transition-delay: 1.05s; opacity: 1; transform: translateY(0); }
 
-  /* ================= CONFETTI ================= */
   #confetti {
     position: fixed;
     inset: 0;
@@ -585,7 +654,124 @@
 </head>
 <body>
 
-<!-- Sky layers -->
+<!-- Sunflower field backdrop behind everything -->
+<div class="field-backdrop" aria-hidden="true">
+  <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="bgPetal" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#fff3c4"/>
+        <stop offset="55%" stop-color="#ffd166"/>
+        <stop offset="100%" stop-color="#f0a91e"/>
+      </radialGradient>
+      <radialGradient id="bgCenter" cx="38%" cy="32%">
+        <stop offset="0%" stop-color="#b07a2a"/>
+        <stop offset="60%" stop-color="#8a5a1e"/>
+        <stop offset="100%" stop-color="#5c3a10"/>
+      </radialGradient>
+    </defs>
+
+    <!-- distant field band -->
+    <path d="M0 300 Q150 270 300 296 T600 292 T900 298 T1200 290 V600 H0 Z" fill="#6fa834" opacity=".85"/>
+    <path d="M0 340 Q200 310 400 338 T800 334 T1200 340 V600 H0 Z" fill="#3f8f3a" opacity=".9"/>
+
+    <!-- back row of small sunflowers -->
+    <g class="row-sway-3">
+      <g transform="translate(60 330) scale(.55)">
+        <path d="M0 70 C2 40 -2 26 0 6" stroke="#2e7d32" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-20" rx="6" ry="13"/><ellipse cx="0" cy="20" rx="6" ry="13"/><ellipse cx="-20" cy="0" rx="13" ry="6"/><ellipse cx="20" cy="0" rx="13" ry="6"/><ellipse cx="-14" cy="-14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="-14" rx="6" ry="13" transform="rotate(-45)"/><ellipse cx="-14" cy="14" rx="6" ry="13" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="11" fill="url(#bgCenter)"/></g>
+      </g>
+      <g transform="translate(190 322) scale(.5)">
+        <path d="M0 70 C2 40 -2 26 0 6" stroke="#2e7d32" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-20" rx="6" ry="13"/><ellipse cx="0" cy="20" rx="6" ry="13"/><ellipse cx="-20" cy="0" rx="13" ry="6"/><ellipse cx="20" cy="0" rx="13" ry="6"/><ellipse cx="-14" cy="-14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="-14" rx="6" ry="13" transform="rotate(-45)"/><ellipse cx="-14" cy="14" rx="6" ry="13" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="11" fill="url(#bgCenter)"/></g>
+      </g>
+      <g transform="translate(320 330) scale(.55)">
+        <path d="M0 70 C2 40 -2 26 0 6" stroke="#2e7d32" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-20" rx="6" ry="13"/><ellipse cx="0" cy="20" rx="6" ry="13"/><ellipse cx="-20" cy="0" rx="13" ry="6"/><ellipse cx="20" cy="0" rx="13" ry="6"/><ellipse cx="-14" cy="-14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="-14" rx="6" ry="13" transform="rotate(-45)"/><ellipse cx="-14" cy="14" rx="6" ry="13" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="11" fill="url(#bgCenter)"/></g>
+      </g>
+      <g transform="translate(450 324) scale(.5)">
+        <path d="M0 70 C2 40 -2 26 0 6" stroke="#2e7d32" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-20" rx="6" ry="13"/><ellipse cx="0" cy="20" rx="6" ry="13"/><ellipse cx="-20" cy="0" rx="13" ry="6"/><ellipse cx="20" cy="0" rx="13" ry="6"/><ellipse cx="-14" cy="-14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="-14" rx="6" ry="13" transform="rotate(-45)"/><ellipse cx="-14" cy="14" rx="6" ry="13" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="11" fill="url(#bgCenter)"/></g>
+      </g>
+      <g transform="translate(580 330) scale(.55)">
+        <path d="M0 70 C2 40 -2 26 0 6" stroke="#2e7d32" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-20" rx="6" ry="13"/><ellipse cx="0" cy="20" rx="6" ry="13"/><ellipse cx="-20" cy="0" rx="13" ry="6"/><ellipse cx="20" cy="0" rx="13" ry="6"/><ellipse cx="-14" cy="-14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="-14" rx="6" ry="13" transform="rotate(-45)"/><ellipse cx="-14" cy="14" rx="6" ry="13" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="11" fill="url(#bgCenter)"/></g>
+      </g>
+      <g transform="translate(710 324) scale(.5)">
+        <path d="M0 70 C2 40 -2 26 0 6" stroke="#2e7d32" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-20" rx="6" ry="13"/><ellipse cx="0" cy="20" rx="6" ry="13"/><ellipse cx="-20" cy="0" rx="13" ry="6"/><ellipse cx="20" cy="0" rx="13" ry="6"/><ellipse cx="-14" cy="-14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="-14" rx="6" ry="13" transform="rotate(-45)"/><ellipse cx="-14" cy="14" rx="6" ry="13" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="11" fill="url(#bgCenter)"/></g>
+      </g>
+      <g transform="translate(840 330) scale(.55)">
+        <path d="M0 70 C2 40 -2 26 0 6" stroke="#2e7d32" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-20" rx="6" ry="13"/><ellipse cx="0" cy="20" rx="6" ry="13"/><ellipse cx="-20" cy="0" rx="13" ry="6"/><ellipse cx="20" cy="0" rx="13" ry="6"/><ellipse cx="-14" cy="-14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="-14" rx="6" ry="13" transform="rotate(-45)"/><ellipse cx="-14" cy="14" rx="6" ry="13" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="11" fill="url(#bgCenter)"/></g>
+      </g>
+      <g transform="translate(970 324) scale(.5)">
+        <path d="M0 70 C2 40 -2 26 0 6" stroke="#2e7d32" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-20" rx="6" ry="13"/><ellipse cx="0" cy="20" rx="6" ry="13"/><ellipse cx="-20" cy="0" rx="13" ry="6"/><ellipse cx="20" cy="0" rx="13" ry="6"/><ellipse cx="-14" cy="-14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="-14" rx="6" ry="13" transform="rotate(-45)"/><ellipse cx="-14" cy="14" rx="6" ry="13" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="11" fill="url(#bgCenter)"/></g>
+      </g>
+      <g transform="translate(1100 330) scale(.55)">
+        <path d="M0 70 C2 40 -2 26 0 6" stroke="#2e7d32" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-20" rx="6" ry="13"/><ellipse cx="0" cy="20" rx="6" ry="13"/><ellipse cx="-20" cy="0" rx="13" ry="6"/><ellipse cx="20" cy="0" rx="13" ry="6"/><ellipse cx="-14" cy="-14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="14" rx="6" ry="13" transform="rotate(45)"/><ellipse cx="14" cy="-14" rx="6" ry="13" transform="rotate(-45)"/><ellipse cx="-14" cy="14" rx="6" ry="13" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="11" fill="url(#bgCenter)"/></g>
+      </g>
+    </g>
+
+    <!-- mid row -->
+    <g class="row-sway-2">
+      <g transform="translate(120 380) scale(.85)">
+        <path d="M0 80 C3 46 -3 30 0 8" stroke="#2e7d32" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-16" cy="52" rx="16" ry="6" fill="#2e7d32" transform="rotate(-30 -16 52)"/>
+        <ellipse cx="16" cy="60" rx="16" ry="6" fill="#2e7d32" transform="rotate(30 16 60)"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-22" rx="6.5" ry="14"/><ellipse cx="0" cy="22" rx="6.5" ry="14"/><ellipse cx="-22" cy="0" rx="14" ry="6.5"/><ellipse cx="22" cy="0" rx="14" ry="6.5"/><ellipse cx="-15" cy="-15" rx="6.5" ry="14" transform="rotate(45)"/><ellipse cx="15" cy="15" rx="6.5" ry="14" transform="rotate(45)"/><ellipse cx="15" cy="-15" rx="6.5" ry="14" transform="rotate(-45)"/><ellipse cx="-15" cy="15" rx="6.5" ry="14" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="12" fill="url(#bgCenter)"/></g>
+      </g>
+      <g transform="translate(320 372) scale(.8)">
+        <path d="M0 80 C3 46 -3 30 0 8" stroke="#2e7d32" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-22" rx="6.5" ry="14"/><ellipse cx="0" cy="22" rx="6.5" ry="14"/><ellipse cx="-22" cy="0" rx="14" ry="6.5"/><ellipse cx="22" cy="0" rx="14" ry="6.5"/><ellipse cx="-15" cy="-15" rx="6.5" ry="14" transform="rotate(45)"/><ellipse cx="15" cy="15" rx="6.5" ry="14" transform="rotate(45)"/><ellipse cx="15" cy="-15" rx="6.5" ry="14" transform="rotate(-45)"/><ellipse cx="-15" cy="15" rx="6.5" ry="14" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="12" fill="url(#bgCenter)"/></g>
+      </g>
+      <g transform="translate(520 380) scale(.85)">
+        <path d="M0 80 C3 46 -3 30 0 8" stroke="#2e7d32" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-16" cy="52" rx="16" ry="6" fill="#2e7d32" transform="rotate(-30 -16 52)"/>
+        <ellipse cx="16" cy="60" rx="16" ry="6" fill="#2e7d32" transform="rotate(30 16 60)"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-22" rx="6.5" ry="14"/><ellipse cx="0" cy="22" rx="6.5" ry="14"/><ellipse cx="-22" cy="0" rx="14" ry="6.5"/><ellipse cx="22" cy="0" rx="14" ry="6.5"/><ellipse cx="-15" cy="-15" rx="6.5" ry="14" transform="rotate(45)"/><ellipse cx="15" cy="15" rx="6.5" ry="14" transform="rotate(45)"/><ellipse cx="15" cy="-15" rx="6.5" ry="14" transform="rotate(-45)"/><ellipse cx="-15" cy="15" rx="6.5" ry="14" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="12" fill="url(#bgCenter)"/></g>
+      </g>
+      <g transform="translate(720 372) scale(.8)">
+        <path d="M0 80 C3 46 -3 30 0 8" stroke="#2e7d32" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-22" rx="6.5" ry="14"/><ellipse cx="0" cy="22" rx="6.5" ry="14"/><ellipse cx="-22" cy="0" rx="14" ry="6.5"/><ellipse cx="22" cy="0" rx="14" ry="6.5"/><ellipse cx="-15" cy="-15" rx="6.5" ry="14" transform="rotate(45)"/><ellipse cx="15" cy="15" rx="6.5" ry="14" transform="rotate(45)"/><ellipse cx="15" cy="-15" rx="6.5" ry="14" transform="rotate(-45)"/><ellipse cx="-15" cy="15" rx="6.5" ry="14" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="12" fill="url(#bgCenter)"/></g>
+      </g>
+      <g transform="translate(920 380) scale(.85)">
+        <path d="M0 80 C3 46 -3 30 0 8" stroke="#2e7d32" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-16" cy="52" rx="16" ry="6" fill="#2e7d32" transform="rotate(-30 -16 52)"/>
+        <ellipse cx="16" cy="60" rx="16" ry="6" fill="#2e7d32" transform="rotate(30 16 60)"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-22" rx="6.5" ry="14"/><ellipse cx="0" cy="22" rx="6.5" ry="14"/><ellipse cx="-22" cy="0" rx="14" ry="6.5"/><ellipse cx="22" cy="0" rx="14" ry="6.5"/><ellipse cx="-15" cy="-15" rx="6.5" ry="14" transform="rotate(45)"/><ellipse cx="15" cy="15" rx="6.5" ry="14" transform="rotate(45)"/><ellipse cx="15" cy="-15" rx="6.5" ry="14" transform="rotate(-45)"/><ellipse cx="-15" cy="15" rx="6.5" ry="14" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="12" fill="url(#bgCenter)"/></g>
+      </g>
+      <g transform="translate(1100 372) scale(.8)">
+        <path d="M0 80 C3 46 -3 30 0 8" stroke="#2e7d32" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-22" rx="6.5" ry="14"/><ellipse cx="0" cy="22" rx="6.5" ry="14"/><ellipse cx="-22" cy="0" rx="14" ry="6.5"/><ellipse cx="22" cy="0" rx="14" ry="6.5"/><ellipse cx="-15" cy="-15" rx="6.5" ry="14" transform="rotate(45)"/><ellipse cx="15" cy="15" rx="6.5" ry="14" transform="rotate(45)"/><ellipse cx="15" cy="-15" rx="6.5" ry="14" transform="rotate(-45)"/><ellipse cx="-15" cy="15" rx="6.5" ry="14" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="12" fill="url(#bgCenter)"/></g>
+      </g>
+    </g>
+
+    <!-- foreground tall row -->
+    <g class="row-sway">
+      <g transform="translate(200 450) scale(1.1)">
+        <path d="M0 100 C4 58 -4 38 0 10" stroke="#2e7d32" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-20" cy="66" rx="20" ry="7" fill="#2e7d32" transform="rotate(-30 -20 66)"/>
+        <ellipse cx="20" cy="76" rx="20" ry="7" fill="#2e7d32" transform="rotate(30 20 76)"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-24" rx="7" ry="15"/><ellipse cx="0" cy="24" rx="7" ry="15"/><ellipse cx="-24" cy="0" rx="15" ry="7"/><ellipse cx="24" cy="0" rx="15" ry="7"/><ellipse cx="-17" cy="-17" rx="7" ry="15" transform="rotate(45)"/><ellipse cx="17" cy="17" rx="7" ry="15" transform="rotate(45)"/><ellipse cx="17" cy="-17" rx="7" ry="15" transform="rotate(-45)"/><ellipse cx="-17" cy="17" rx="7" ry="15" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="14" fill="url(#bgCenter)"/><circle cx="-4" cy="-4" r="2.6" fill="#b07a2a" opacity=".8"/><circle cx="4" cy="3" r="2" fill="#b07a2a" opacity=".8"/></g>
+      </g>
+      <g transform="translate(600 440) scale(1.2)">
+        <path d="M0 110 C4 64 -4 42 0 12" stroke="#2e7d32" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-22" cy="72" rx="22" ry="7.5" fill="#2e7d32" transform="rotate(-30 -22 72)"/>
+        <ellipse cx="22" cy="84" rx="22" ry="7.5" fill="#2e7d32" transform="rotate(30 22 84)"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-24" rx="7" ry="15"/><ellipse cx="0" cy="24" rx="7" ry="15"/><ellipse cx="-24" cy="0" rx="15" ry="7"/><ellipse cx="24" cy="0" rx="15" ry="7"/><ellipse cx="-17" cy="-17" rx="7" ry="15" transform="rotate(45)"/><ellipse cx="17" cy="17" rx="7" ry="15" transform="rotate(45)"/><ellipse cx="17" cy="-17" rx="7" ry="15" transform="rotate(-45)"/><ellipse cx="-17" cy="17" rx="7" ry="15" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="14" fill="url(#bgCenter)"/><circle cx="-4" cy="-4" r="2.6" fill="#b07a2a" opacity=".8"/><circle cx="4" cy="3" r="2" fill="#b07a2a" opacity=".8"/></g>
+      </g>
+      <g transform="translate(1000 450) scale(1.1)">
+        <path d="M0 100 C4 58 -4 38 0 10" stroke="#2e7d32" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-20" cy="66" rx="20" ry="7" fill="#2e7d32" transform="rotate(-30 -20 66)"/>
+        <ellipse cx="20" cy="76" rx="20" ry="7" fill="#2e7d32" transform="rotate(30 20 76)"/>
+        <g><g fill="url(#bgPetal)"><ellipse cx="0" cy="-24" rx="7" ry="15"/><ellipse cx="0" cy="24" rx="7" ry="15"/><ellipse cx="-24" cy="0" rx="15" ry="7"/><ellipse cx="24" cy="0" rx="15" ry="7"/><ellipse cx="-17" cy="-17" rx="7" ry="15" transform="rotate(45)"/><ellipse cx="17" cy="17" rx="7" ry="15" transform="rotate(45)"/><ellipse cx="17" cy="-17" rx="7" ry="15" transform="rotate(-45)"/><ellipse cx="-17" cy="17" rx="7" ry="15" transform="rotate(-45)"/></g><circle cx="0" cy="0" r="14" fill="url(#bgCenter)"/></g>
+      </g>
+    </g>
+  </svg>
+</div>
+
 <div class="stars"  id="stars1"></div>
 <div class="stars2" id="stars2"></div>
 <div class="stars3" id="stars3"></div>
@@ -593,7 +779,6 @@
 <div class="cloud c2"></div>
 <div class="cloud c3"></div>
 
-<!-- Sun glints -->
 <div class="shooting"    id="shoot1"></div>
 <div class="shooting s2" id="shoot2"></div>
 <div class="shooting s3" id="shoot3"></div>
@@ -604,114 +789,235 @@
 <canvas id="confetti"></canvas>
 
 <div class="scene">
-  <div class="book" id="book" role="button" tabindex="0" aria-label="Open your birthday card">
+  <div class="book" id="book" role="button" tabindex="0" aria-label="Open your Christmas card">
 
-    <!-- LEFT PAGE -->
     <div class="page-left">
-      <div class="big-text">Bid om te hoor "Onthou, ek is môre 54 wuh"</div>
+      <div class="big-text">A little <em>Christmas</em> warmth, just for you</div>
 
-      <!-- Name rising out of the sea, drawn in on open -->
       <div class="sea">
         <svg id="seaSvg" viewBox="0 0 240 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
           <defs>
             <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#3fd0c9"/>
-              <stop offset="100%" stop-color="#0a4a5e"/>
+              <stop offset="0%" stop-color="#ffe9ab"/>
+              <stop offset="100%" stop-color="#c98a1c"/>
             </linearGradient>
           </defs>
           <g class="wave-group">
             <path d="M0 78 Q20 70 40 78 T80 78 T120 78 T160 78 T200 78 T240 78 V130 H0 Z" fill="url(#waterGrad)"/>
-            <path d="M0 78 Q20 70 40 78 T80 78 T120 78 T160 78 T200 78 T240 78" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/>
-            <path d="M0 83 Q20 77 40 83 T80 83 T120 83 T160 83 T200 83 T240 83" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.4"/>
+            <path d="M0 78 Q20 70 40 78 T80 78 T120 78 T160 78 T200 78 T240 78" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M0 83 Q20 77 40 83 T80 83 T120 83 T160 83 T200 83 T240 83" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.4"/>
           </g>
-          <!-- letters + splashes injected here by script -->
         </svg>
       </div>
-
-      <!-- <div class="cosmic-stamp">
-        <span>🐚</span>
-        <strong>ANOTHER YEAR OF SUNSHINE</strong>
-        <small>FROM OUR FAVOURITE SHORE</small>
-      </div> -->
     </div>
 
-    <!-- COVER -->
     <div class="cover">
-      <!-- FRONT -->
       <div class="face front">
         <svg class="sun-hero" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
-            <radialGradient id="sunGrad" cx="38%" cy="32%">
-              <stop offset="0%"  stop-color="#fff6d8"/>
-              <stop offset="40%" stop-color="#ffd97d"/>
-              <stop offset="75%" stop-color="#ff9d4d"/>
-              <stop offset="100%" stop-color="#ff6f3d"/>
+            <radialGradient id="petalGrad" cx="50%" cy="50%">
+              <stop offset="0%" stop-color="#fff3c4"/>
+              <stop offset="55%" stop-color="#ffd166"/>
+              <stop offset="100%" stop-color="#f0a91e"/>
             </radialGradient>
-            <filter id="sunGlow">
+            <radialGradient id="centerGrad" cx="38%" cy="32%">
+              <stop offset="0%" stop-color="#b07a2a"/>
+              <stop offset="60%" stop-color="#8a5a1e"/>
+              <stop offset="100%" stop-color="#5c3a10"/>
+            </radialGradient>
+            <filter id="heroGlow">
               <feGaussianBlur stdDeviation="3" result="blur"/>
               <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
             </filter>
           </defs>
 
-          <circle cx="80" cy="76" r="54" fill="#ffd97d" opacity=".12" filter="url(#sunGlow)"/>
+          <circle cx="80" cy="80" r="60" fill="#ffd166" opacity=".14" filter="url(#heroGlow)"/>
 
-          <g class="ray-spin">
-            <g stroke="#ffd97d" stroke-width="4" stroke-linecap="round" opacity=".8">
-              <line x1="80" y1="14" x2="80" y2="30"/>
-              <line x1="80" y1="122" x2="80" y2="138"/>
-              <line x1="16" y1="76" x2="32" y2="76"/>
-              <line x1="128" y1="76" x2="144" y2="76"/>
-              <line x1="34" y1="30" x2="45" y2="41"/>
-              <line x1="115" y1="111" x2="126" y2="122"/>
-              <line x1="126" y1="30" x2="115" y2="41"/>
-              <line x1="45" y1="111" x2="34" y2="122"/>
+          <ellipse cx="80" cy="138" rx="70" ry="14" fill="#2e7d32"/>
+          <ellipse cx="80" cy="134" rx="62" ry="9" fill="#3a8f3e" opacity=".8"/>
+
+          <g class="field-sway">
+            <g transform="translate(34 96) scale(.62)">
+              <path d="M0 40 C1 24 -1 16 0 4" stroke="#2e7d32" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="-9" cy="26" rx="9" ry="4" fill="#2e7d32" transform="rotate(-30 -9 26)"/>
+              <ellipse cx="9" cy="30" rx="9" ry="4" fill="#2e7d32" transform="rotate(30 9 30)"/>
+              <g transform="translate(0 0)">
+                <g fill="url(#petalGrad)">
+                  <ellipse cx="0" cy="-17" rx="4.5" ry="10"/>
+                  <ellipse cx="0" cy="17" rx="4.5" ry="10"/>
+                  <ellipse cx="-17" cy="0" rx="10" ry="4.5"/>
+                  <ellipse cx="17" cy="0" rx="10" ry="4.5"/>
+                  <ellipse cx="-12" cy="-12" rx="4.5" ry="10" transform="rotate(45)"/>
+                  <ellipse cx="12" cy="12" rx="4.5" ry="10" transform="rotate(45)"/>
+                  <ellipse cx="12" cy="-12" rx="4.5" ry="10" transform="rotate(-45)"/>
+                  <ellipse cx="-12" cy="12" rx="4.5" ry="10" transform="rotate(-45)"/>
+                </g>
+                <circle cx="0" cy="0" r="9" fill="url(#centerGrad)"/>
+              </g>
             </g>
           </g>
 
-          <circle cx="80" cy="76" r="32" fill="url(#sunGrad)"/>
-
-          <!-- island mound -->
-          <ellipse cx="80" cy="132" rx="46" ry="10" fill="#f2c583"/>
-          <ellipse cx="80" cy="129" rx="34" ry="6" fill="#ffe1a8" opacity=".7"/>
-
-          <!-- palm tree -->
-          <path d="M84 128 C80 112 90 100 86 86" fill="none" stroke="#8a5a34" stroke-width="4" stroke-linecap="round"/>
-          <g fill="#2a9d67">
-            <ellipse cx="72" cy="82" rx="20" ry="6" transform="rotate(-28 72 82)"/>
-            <ellipse cx="98" cy="82" rx="20" ry="6" transform="rotate(24 98 82)"/>
-            <ellipse cx="86" cy="72" rx="20" ry="6" transform="rotate(-4 86 72)"/>
-            <ellipse cx="86" cy="76" rx="16" ry="5" transform="rotate(58 86 76)"/>
+          <g class="field-sway-2">
+            <g transform="translate(126 96) scale(.62)">
+              <path d="M0 40 C1 24 -1 16 0 4" stroke="#2e7d32" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="-9" cy="26" rx="9" ry="4" fill="#2e7d32" transform="rotate(-30 -9 26)"/>
+              <ellipse cx="9" cy="30" rx="9" ry="4" fill="#2e7d32" transform="rotate(30 9 30)"/>
+              <g transform="translate(0 0)">
+                <g fill="url(#petalGrad)">
+                  <ellipse cx="0" cy="-17" rx="4.5" ry="10"/>
+                  <ellipse cx="0" cy="17" rx="4.5" ry="10"/>
+                  <ellipse cx="-17" cy="0" rx="10" ry="4.5"/>
+                  <ellipse cx="17" cy="0" rx="10" ry="4.5"/>
+                  <ellipse cx="-12" cy="-12" rx="4.5" ry="10" transform="rotate(45)"/>
+                  <ellipse cx="12" cy="12" rx="4.5" ry="10" transform="rotate(45)"/>
+                  <ellipse cx="12" cy="-12" rx="4.5" ry="10" transform="rotate(-45)"/>
+                  <ellipse cx="-12" cy="12" rx="4.5" ry="10" transform="rotate(-45)"/>
+                </g>
+                <circle cx="0" cy="0" r="9" fill="url(#centerGrad)"/>
+              </g>
+            </g>
           </g>
 
-          <!-- small bird -->
+          <g class="field-sway-3">
+            <g transform="translate(60 100) scale(.82)">
+              <path d="M0 42 C1 26 -1 18 0 4" stroke="#2e7d32" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="-10" cy="28" rx="10" ry="4.5" fill="#2e7d32" transform="rotate(-30 -10 28)"/>
+              <ellipse cx="10" cy="32" rx="10" ry="4.5" fill="#2e7d32" transform="rotate(30 10 32)"/>
+              <g transform="translate(0 0)">
+                <g fill="url(#petalGrad)">
+                  <ellipse cx="0" cy="-17" rx="4.5" ry="10"/>
+                  <ellipse cx="0" cy="17" rx="4.5" ry="10"/>
+                  <ellipse cx="-17" cy="0" rx="10" ry="4.5"/>
+                  <ellipse cx="17" cy="0" rx="10" ry="4.5"/>
+                  <ellipse cx="-12" cy="-12" rx="4.5" ry="10" transform="rotate(45)"/>
+                  <ellipse cx="12" cy="12" rx="4.5" ry="10" transform="rotate(45)"/>
+                  <ellipse cx="12" cy="-12" rx="4.5" ry="10" transform="rotate(-45)"/>
+                  <ellipse cx="-12" cy="12" rx="4.5" ry="10" transform="rotate(-45)"/>
+                </g>
+                <circle cx="0" cy="0" r="9" fill="url(#centerGrad)"/>
+              </g>
+            </g>
+          </g>
+
+          <g class="field-sway">
+            <g transform="translate(80 92)">
+              <path d="M0 46 C2 28 -2 18 0 6" stroke="#2e7d32" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <ellipse cx="-12" cy="32" rx="12" ry="5" fill="#2e7d32" transform="rotate(-30 -12 32)"/>
+              <ellipse cx="12" cy="36" rx="12" ry="5" fill="#2e7d32" transform="rotate(30 12 36)"/>
+              <g transform="translate(0 0)">
+                <g fill="url(#petalGrad)">
+                  <ellipse cx="0" cy="-20" rx="5.5" ry="12"/>
+                  <ellipse cx="0" cy="20" rx="5.5" ry="12"/>
+                  <ellipse cx="-20" cy="0" rx="12" ry="5.5"/>
+                  <ellipse cx="20" cy="0" rx="12" ry="5.5"/>
+                  <ellipse cx="-14" cy="-14" rx="5.5" ry="12" transform="rotate(45)"/>
+                  <ellipse cx="14" cy="14" rx="5.5" ry="12" transform="rotate(45)"/>
+                  <ellipse cx="14" cy="-14" rx="5.5" ry="12" transform="rotate(-45)"/>
+                  <ellipse cx="-14" cy="14" rx="5.5" ry="12" transform="rotate(-45)"/>
+                </g>
+                <circle cx="0" cy="0" r="11" fill="url(#centerGrad)"/>
+                <circle cx="-3" cy="-3" r="2.2" fill="#b07a2a" opacity=".8"/>
+                <circle cx="3.5" cy="2.5" r="1.8" fill="#b07a2a" opacity=".8"/>
+                <circle cx="3" cy="-3.5" r="1.5" fill="#b07a2a" opacity=".8"/>
+                <circle cx="-2.5" cy="3.5" r="1.5" fill="#b07a2a" opacity=".8"/>
+              </g>
+            </g>
+          </g>
+
           <g class="bird-orbit">
-            <path d="M0 0 q5 -6 10 0 q-5 -2.5 -10 0z" fill="#073b4c"/>
+            <path d="M0 0 q5 -6 10 0 q-5 -2.5 -10 0z" fill="#d62828"/>
           </g>
         </svg>
 
-        <h1>Happy Birthday<span class="accent">,</span><br/><span id="nameFront">Julie-Anne</span></h1>
+        <div class="sunflowers" aria-hidden="true">
+          <div class="sunflower">
+            <svg viewBox="0 0 40 52" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 52 C19 40 21 34 20 26" stroke="#2e7d32" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="13" cy="40" rx="7" ry="3.5" fill="#2e7d32" transform="rotate(-30 13 40)"/>
+              <ellipse cx="27" cy="44" rx="7" ry="3.5" fill="#2e7d32" transform="rotate(30 27 44)"/>
+              <g transform="translate(20 20)">
+                <g fill="#ffd166">
+                  <ellipse cx="0" cy="-12" rx="3.2" ry="7"/>
+                  <ellipse cx="0" cy="12" rx="3.2" ry="7"/>
+                  <ellipse cx="-12" cy="0" rx="7" ry="3.2"/>
+                  <ellipse cx="12" cy="0" rx="7" ry="3.2"/>
+                  <ellipse cx="-8.5" cy="-8.5" rx="3.2" ry="7" transform="rotate(45)"/>
+                  <ellipse cx="8.5" cy="8.5" rx="3.2" ry="7" transform="rotate(45)"/>
+                  <ellipse cx="8.5" cy="-8.5" rx="3.2" ry="7" transform="rotate(-45)"/>
+                  <ellipse cx="-8.5" cy="8.5" rx="3.2" ry="7" transform="rotate(-45)"/>
+                </g>
+                <circle cx="0" cy="0" r="6.5" fill="#8a5a1e"/>
+                <circle cx="-1.5" cy="-1.5" r="1.4" fill="#b07a2a"/>
+                <circle cx="1.8" cy="1.2" r="1.2" fill="#b07a2a"/>
+                <circle cx="1.5" cy="-1.8" r="1" fill="#b07a2a"/>
+              </g>
+            </svg>
+          </div>
+          <div class="sunflower">
+            <svg viewBox="0 0 40 52" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 52 C19 40 21 34 20 26" stroke="#2e7d32" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <ellipse cx="14" cy="42" rx="6" ry="3" fill="#2e7d32" transform="rotate(-30 14 42)"/>
+              <g transform="translate(20 20)">
+                <g fill="#ffd166">
+                  <ellipse cx="0" cy="-12" rx="3.2" ry="7"/>
+                  <ellipse cx="0" cy="12" rx="3.2" ry="7"/>
+                  <ellipse cx="-12" cy="0" rx="7" ry="3.2"/>
+                  <ellipse cx="12" cy="0" rx="7" ry="3.2"/>
+                  <ellipse cx="-8.5" cy="-8.5" rx="3.2" ry="7" transform="rotate(45)"/>
+                  <ellipse cx="8.5" cy="8.5" rx="3.2" ry="7" transform="rotate(45)"/>
+                  <ellipse cx="8.5" cy="-8.5" rx="3.2" ry="7" transform="rotate(-45)"/>
+                  <ellipse cx="-8.5" cy="8.5" rx="3.2" ry="7" transform="rotate(-45)"/>
+                </g>
+                <circle cx="0" cy="0" r="6.5" fill="#8a5a1e"/>
+                <circle cx="-1.5" cy="-1.5" r="1.4" fill="#b07a2a"/>
+                <circle cx="1.8" cy="1.2" r="1.2" fill="#b07a2a"/>
+              </g>
+            </svg>
+          </div>
+          <div class="sunflower">
+            <svg viewBox="0 0 40 52" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 52 C19 40 21 34 20 26" stroke="#2e7d32" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <g transform="translate(20 20)">
+                <g fill="#ffd166">
+                  <ellipse cx="0" cy="-12" rx="3.2" ry="7"/>
+                  <ellipse cx="0" cy="12" rx="3.2" ry="7"/>
+                  <ellipse cx="-12" cy="0" rx="7" ry="3.2"/>
+                  <ellipse cx="12" cy="0" rx="7" ry="3.2"/>
+                  <ellipse cx="-8.5" cy="-8.5" rx="3.2" ry="7" transform="rotate(45)"/>
+                  <ellipse cx="8.5" cy="8.5" rx="3.2" ry="7" transform="rotate(45)"/>
+                  <ellipse cx="8.5" cy="-8.5" rx="3.2" ry="7" transform="rotate(-45)"/>
+                  <ellipse cx="-8.5" cy="8.5" rx="3.2" ry="7" transform="rotate(-45)"/>
+                </g>
+                <circle cx="0" cy="0" r="6.5" fill="#8a5a1e"/>
+                <circle cx="-1.5" cy="-1.5" r="1.4" fill="#b07a2a"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <h1>Merry Christmas<span class="accent">,</span><br/><span id="nameFront">Hayley</span></h1>
         <div class="sub">tap to open</div>
-        <span class="seal">🌺</span>
+        <span class="seal">🎄</span>
       </div>
 
-      <!-- INSIDE RIGHT -->
       <div class="face inside inside-right">
         <span class="moon m1"></span>
         <span class="moon m2"></span>
         <span class="moon m3"></span>
 
-        <h2 class="greeting" id="greetingInside">🌺 Hier's vir 53 jare, 0 dae en 9 ure</h2>
+        <h2 class="greeting" id="greetingInside">🎄 Merry Christmas, Hayley</h2>
 
-        <p>Verjaarsdae is soos die sand, die honde blaf want ons soek n heuning plaas<br/></p>
-        <p>n lewe soos u s'n kom eenkeer in n leeftyd; n lewe, way vir leeftye lank oor gepraat sal word</p>
-        <p>53 jaar: 0 dae : 9 ure, dis die tyd wat dit gevat het om in soveel ander se leeftye n son te wees; in so kort tyd? merkwaardig!</p>
-        <p>In my woordeboek is die volgende definisie, <i>resilience: Julie-O's life</i></p>
+        <p>This is a card to tell you happy christmas yeah</p>
+        <p>A very wholesome and totally, definitely not trying to stall you...</p>
+        <p>Thank you for being a great son to mommy and...did it happen? was the thing said? AAAAHHH!! GOTCHA</p>
+        <p>Merry Christmas buddman</p>
 
-        <!-- ===================================================== -->
-        <!-- END OF CUSTOM MESSAGE                                  -->
-        <!-- ===================================================== -->
+        <div class="french-line" id="frenchLine" title="Tap to hear it again">
+          <span class="speaker"></span>« Something should be here, I dont remember »
+        </div>
 
-        <div class="signature"> Heavenly blessed birthday </div>
+        <div class="signature"> With love and festive cheer </div>
+      </div>
     </div>
   </div>
 
@@ -719,20 +1025,18 @@
 </div>
 
 <script>
-  /* ---------- 1. Name from URL (defaults to Julie-Anne) ---------- */
   const urlParams = new URLSearchParams(window.location.search);
   const rawName = urlParams.get('name') || urlParams.get('to') || '';
-  const fallbackName = 'Julie-Anne';
+  const fallbackName = 'Hayley';
   const cleanedName = rawName.replace(/[^\p{L}\p{N}\s'\-]/gu, '').trim().slice(0, 40);
   const safeName = cleanedName || fallbackName;
 
   (function applyName() {
     document.getElementById('nameFront').textContent = safeName;
-    document.getElementById('greetingInside').textContent = `🌺 Geseende Bejaarsdag, ${safeName}`;
-    document.title = `Happy Bird-day, ${safeName} 🌺`;
+    document.getElementById('greetingInside').textContent = `🎄 Merry Christmas, ${safeName}`;
+    document.title = `Merry Christmas, ${safeName} 🎄`;
   })();
 
-  /* ---------- 2. Name rising out of the sea ---------- */
   (function buildSeaReveal() {
     const svg = document.getElementById('seaSvg');
     const NS = 'http://www.w3.org/2000/svg';
@@ -772,33 +1076,40 @@
     });
   })();
 
-  /* ---------- 3. Sun glints on the water ---------- */
-  (function makeStars() {
+  (function makeOrnaments() {
+    const PALETTES = [
+      ['#d62828', '#ff6b6b', '#8a6d1a'],
+      ['#ffd166', '#fff3c4', '#8a6d1a'],
+      ['#1b7a4a', '#3fb06e', '#8a6d1a'],
+      ['#c9c9d1', '#ffffff', '#8a6d1a'],
+      ['#2a6fb0', '#7fb8e8', '#8a6d1a'],
+    ];
+
     function fill(id, count, sizeMin, sizeMax) {
       const field = document.getElementById(id);
       let html = '';
       for (let i = 0; i < count; i++) {
         const size = sizeMin + Math.random() * (sizeMax - sizeMin);
-        const top = 35 + Math.random() * 60; // keep glints mostly over the water, lower half
+        const top = Math.random() * 88;
         const left = Math.random() * 100;
         const delay = Math.random() * 4;
         const dur = 2 + Math.random() * 3.5;
-        const hue = Math.random() < 0.25 ? '#ffd97d' : '#ffffff';
+        const pal = PALETTES[(Math.random() * PALETTES.length) | 0];
+        const bg = `radial-gradient(circle at 32% 28%, ${pal[1]} 0%, ${pal[0]} 55%, ${pal[0]} 100%)`;
         html += `<span class="star" style="
           width:${size}px;height:${size}px;
           top:${top}%;left:${left}%;
-          background:${hue};
+          background:${bg};
           animation-delay:${delay}s;
           animation-duration:${dur}s;"></span>`;
       }
       field.innerHTML = html;
     }
-    fill('stars1', 55, 1, 2);
-    fill('stars2', 28, 1.5, 2.5);
-    fill('stars3', 16, 2, 3.2);
+    fill('stars1', 40, 10, 16);
+    fill('stars2', 22, 14, 22);
+    fill('stars3', 12, 20, 30);
   })();
 
-  /* ---------- 4. Sun glint streaks ---------- */
   (function shootingStars() {
     const shooters = Array.from({ length: 6 }, (_, i) =>
       document.getElementById(`shoot${i + 1}`)
@@ -836,7 +1147,6 @@
     setTimeout(schedule, 900);
   })();
 
-  /* ---------- 5. Confetti ---------- */
   const Confetti = (function () {
     const canvas = document.getElementById('confetti');
     const ctx = canvas.getContext('2d');
@@ -854,7 +1164,7 @@
     resize();
     window.addEventListener('resize', resize);
 
-    const COLORS = ['#ff6f59', '#ffd97d', '#0ea5c4', '#2a9d67', '#fff8ec', '#ff9478'];
+    const COLORS = ['#d62828', '#ffd166', '#1b7a4a', '#fff8ec', '#e8f4ff', '#ff6b6b'];
 
     function spawn(x, y, count) {
       for (let i = 0; i < count; i++) {
@@ -930,7 +1240,6 @@
     return { burst };
   })();
 
-  /* ---------- 6. Chime ---------- */
   const Chime = (function () {
     let ctx = null;
     function play() {
@@ -958,9 +1267,68 @@
     return { play };
   })();
 
-  /* ---------- 7. Open / close ---------- */
+  const FRENCH_LINE = "Un bébé phoque m'a poussé hier.";
+  const Speech = (function () {
+    let voicesReady = false;
+    let cachedVoice = null;
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+      voicesReady = true;
+      cachedVoice =
+        voices.find(v => /^fr(-|_)/i.test(v.lang)) ||
+        voices.find(v => /french/i.test(v.name)) ||
+        voices.find(v => /^fr/i.test(v.lang)) ||
+        null;
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+      loadVoices();
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) {
+        fallbackGoogleTranslate(text);
+        return false;
+      }
+      try {
+        if (!voicesReady) loadVoices();
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'fr-FR';
+        if (cachedVoice) u.voice = cachedVoice;
+        u.rate = 0.95;
+        u.pitch = 1.05;
+        u.volume = 1;
+        window.speechSynthesis.speak(u);
+        return true;
+      } catch (e) {
+        fallbackGoogleTranslate(text);
+        return false;
+      }
+    }
+
+    function fallbackGoogleTranslate(text) {
+      const url = 'https://translate.google.com/?sl=fr&tl=en&text=' +
+        encodeURIComponent(text) + '&op=translate';
+      window.open(url, '_blank');
+    }
+
+    return { speak, fallbackGoogleTranslate };
+  })();
+
+  const frenchLineEl = document.getElementById('frenchLine');
+  frenchLineEl.addEventListener('click', (e) => {
+    e.stopPropagation();
+    Speech.speak(FRENCH_LINE);
+  });
+
   const book = document.getElementById('book');
   const hint = document.querySelector('.hint');
+  let frenchTimer = null;
 
   function toggle() {
     const opening = !book.classList.contains('open');
@@ -983,8 +1351,14 @@
         const r = book.getBoundingClientRect();
         Confetti.burst(r.left + r.width / 2, r.top + r.height * 0.3, 40);
       }, 1000);
+
+      frenchTimer = setTimeout(() => {
+        Speech.speak(FRENCH_LINE);
+      }, 5000);
     } else {
       hint.style.display = '';
+      if (frenchTimer) { clearTimeout(frenchTimer); frenchTimer = null; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     }
   }
 
@@ -993,7 +1367,6 @@
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
   });
 
-  /* ---------- 8. Subtle desktop parallax ---------- */
   (function cardParallax() {
     const canHover = window.matchMedia('(hover: hover)').matches;
     if (!canHover) return;
